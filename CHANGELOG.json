@@ -1,5 +1,14 @@
 [
   {
+    "version": "2.5.0",
+    "date": "2026-12-11",
+    "changes": {
+      "features": [
+        "Added standup skill to turn the user's recent git commits into short plain-language bullets for a team standup"
+      ]
+    }
+  },
+  {
     "version": "2.4.0",
     "date": "2026-11-20",
     "changes": {

@@ -61,6 +61,7 @@ npx skills update
 | Skill | Description |
 |-------|-------------|
 | [release-notes](./skills/productivity/release-notes/SKILL.md) | Summarize a chosen grouping of commits (this branch, a PR, or recent commits) into plain-language release notes for non-technical readers at a chosen reading level. |
+| [standup](./skills/productivity/standup/SKILL.md) | Summarize the user's own recent git commits as short, plain-language bullets for a team standup meeting. |
 | [writing-tickets](./skills/productivity/writing-tickets/SKILL.md) | Write issue tracker tickets that state the objective, evidence, decisions, hard rules, and done criteria, and leave the how to the person or agent who picks them up. |
 
 ### Thinking
