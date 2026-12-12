@@ -1,0 +1,38 @@
+---
+description: Astro pages with React islands. Keep pages static by default and hydrate only what must be interactive.
+globs: src/**/*.astro,src/**/*.tsx,astro.config.*
+alwaysApply: false
+---
+
+# Astro with React islands
+
+Astro renders the page. React is for the parts a visitor interacts with.
+
+## Components
+
+- Build static content and page layout as Astro components (`.astro`).
+- Use React (`.tsx`) only for interactive islands: forms, toggles, menus, anything with state or event handlers.
+- Do not convert an Astro component to React just to reuse a prop pattern or a helper. Share logic through `src/lib/` instead.
+- An island that renders nothing interactive should be an Astro component.
+
+## Hydration
+
+- A React component used in an Astro page needs a `client:*` directive, or it ships as static HTML with no behavior.
+- Pick the lightest directive that works:
+  - `client:visible` for anything below the fold
+  - `client:idle` for interactive UI that is not needed on first paint
+  - `client:load` only when the island must work immediately, such as the main navigation or a theme toggle
+  - `client:only="react"` only when the component cannot render on the server
+- Keep islands small. Pass serializable props. Do not wrap a whole page in one island.
+
+## Routing and rendering
+
+- Keep full page navigation. Do not add a client-side router.
+- When the site uses `output: "server"`, mark static pages with `export const prerender = true`, and leave API routes and other per-request pages as `false`.
+- When the site uses the default static output, only per-request pages need `export const prerender = false`.
+- API routes in `src/pages/api/` return JSON with a fitting HTTP status and a `Content-Type` header.
+
+## Code
+
+- Use ESM imports, not `require()`.
+- Keep TypeScript strict. Do not add `any` to get past an error.
