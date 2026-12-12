@@ -75,7 +75,12 @@ npx skills update
 
 ## Rules
 
-Cursor rules (`.mdc` files) will be added to the `rules/` directory over time. See the [rules README](./rules/README.md) for format and installation instructions.
+Cursor rules (`.mdc` files) live in `rules/`. Copy one into your project's `.cursor/rules/` directory to use it. See the [rules README](./rules/README.md) for format and installation instructions.
+
+| Rule | Description |
+|------|-------------|
+| [astro-islands](./rules/astro-islands.mdc) | Keep Astro pages static by default, use React only for interactive islands, and pick the lightest `client:*` directive. |
+| [tailwind-theme-tokens](./rules/tailwind-theme-tokens.mdc) | Style with semantic theme tokens instead of hardcoded colors, merge classes with `cn()`, and treat shadcn/ui primitives as shared. |
 
 ## Resources
 
@@ -124,7 +129,7 @@ Skill instructions here...
 ```markdown
 ---
 description: What this rule enforces
-globs: **/*.ts
+globs: src/**/*.ts
 alwaysApply: false
 ---
 

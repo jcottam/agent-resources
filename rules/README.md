@@ -9,7 +9,7 @@ Each rule is a `.mdc` file with the following structure:
 ```markdown
 ---
 description: What this rule enforces or teaches
-globs: **/*.ts
+globs: src/**/*.ts
 alwaysApply: false
 ---
 
@@ -23,7 +23,7 @@ Rule content here...
 | Field | Type | Description |
 |-------|------|-------------|
 | `description` | string | What the rule does (shown in the Cursor rule picker) |
-| `globs` | string | File pattern -- rule applies when matching files are open |
+| `globs` | string | File patterns, comma-separated with no spaces -- rule applies when matching files are open. Start each pattern with a path such as `src/`, because YAML can read a leading `*` as an alias. |
 | `alwaysApply` | boolean | If `true`, applies to every session regardless of open files |
 
 ## Installation
@@ -38,4 +38,9 @@ For global rules that apply across all projects, copy to `~/.cursor/rules/`.
 
 ## Available Rules
 
-*Rules will be added here as they are created.*
+| Rule | Applies to | Description |
+|------|------------|-------------|
+| [astro-islands](./astro-islands.mdc) | `.astro` files, React components, Astro config | Keep Astro pages static by default, use React only for interactive islands, pick the lightest `client:*` directive, and keep full page navigation. |
+| [tailwind-theme-tokens](./tailwind-theme-tokens.mdc) | Components, pages, and CSS | Style with semantic theme tokens instead of hardcoded colors, merge classes with `cn()`, and treat shadcn/ui primitives as shared. |
+
+Both rules match the stack that the [new-project](../skills/engineering/new-project/SKILL.md) skill scaffolds.

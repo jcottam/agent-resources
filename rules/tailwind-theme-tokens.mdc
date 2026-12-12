@@ -1,0 +1,27 @@
+---
+description: Tailwind with shadcn/ui. Style with theme tokens, merge classes with cn(), and treat shared UI primitives as shared.
+globs: src/**/*.tsx,src/**/*.jsx,src/**/*.astro,src/**/*.css,app/**/*.tsx,app/**/*.css,components/**/*.tsx
+alwaysApply: false
+---
+
+# Tailwind theme tokens and shadcn/ui
+
+Colors and surfaces come from the theme, so light and dark mode and future rebrands change in one place.
+
+## Colors
+
+- Use semantic theme classes: `bg-background`, `text-foreground`, `bg-card`, `text-muted-foreground`, `border-border`, `bg-primary`, `text-primary-foreground`, and so on.
+- Do not hardcode colors in markup: no hex, `rgb()`, or arbitrary values like `bg-[#1a1a1a]`, and no raw palette classes like `bg-zinc-900` or `text-slate-500` for themed surfaces.
+- When a color the design needs has no token, add a CSS variable for light and dark mode and map it in the global stylesheet's `@theme` block. Then use the new class.
+- Keep tokens and Tailwind setup in the one global stylesheet (often `src/styles/global.css` or `app/globals.css`).
+
+## Class names
+
+- Use `cn()` from `@/lib/utils` to combine or toggle class names. Do not build class strings with template literals or `+`.
+- Let a component accept a `className` prop and merge it last with `cn()`, so callers can override.
+
+## shadcn/ui primitives
+
+- Treat `components/ui/` as shared primitives. Change one only when the change should apply everywhere it is used.
+- For a one-off look, pass `className` or a variant at the call site, or wrap the primitive in a new component.
+- Add new primitives with the shadcn CLI rather than copying them from another project, so they match this project's config.
