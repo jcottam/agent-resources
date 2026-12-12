@@ -115,6 +115,7 @@ Skill instructions here...
 
 2. Add the skill path to `.claude-plugin/plugin.json` in the `skills` array.
 3. Add a row to the skills table in this README.
+4. Run `node scripts/check-catalog.mjs` to confirm the folder, `plugin.json`, and this table agree. CI runs the same check on every pull request.
 
 ### Add a rule
 
