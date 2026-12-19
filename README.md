@@ -75,7 +75,7 @@ npx skills update
 
 ## Rules
 
-Cursor rules (`.mdc` files) live in `rules/`. Copy one into your project's `.cursor/rules/` directory to use it. See the [rules README](./rules/README.md) for format and installation instructions.
+Cursor rules (`.mdc` files) live in `rules/`. Copy one into your project's `.cursor/rules/` directory to use it. Both match the stack that the new-project skill scaffolds. See the [rules README](./rules/README.md) for the format and global installs.
 
 | Rule | Description |
 |------|-------------|
@@ -103,42 +103,7 @@ Other skills and tools worth checking out.
 
 ## Contributing
 
-### Add a skill
-
-1. Create `skills/<category>/<skill-name>/SKILL.md` with YAML frontmatter:
-
-```markdown
----
-name: my-skill
-description: One-liner explaining when to use this skill.
----
-
-# My Skill
-
-Skill instructions here...
-```
-
-2. Add the skill path to `.claude-plugin/plugin.json` in the `skills` array.
-3. Add a row to the skills table in this README.
-4. Run `node scripts/check-catalog.mjs` to confirm the folder, `plugin.json`, and this table agree. CI runs the same check on every pull request.
-
-### Add a rule
-
-1. Create `rules/<rule-name>.mdc` with YAML frontmatter:
-
-```markdown
----
-description: What this rule enforces
-globs: src/**/*.ts
-alwaysApply: false
----
-
-# Rule Title
-
-Rule content here...
-```
-
-2. Add the rule to `rules/README.md`.
+See [AGENTS.md](./AGENTS.md) for the skill format, where a new skill or rule must be listed, and the check to run before opening a pull request.
 
 ## License
 

@@ -36,11 +36,4 @@ cp rules/<rule-name>.mdc /path/to/your/project/.cursor/rules/
 
 For global rules that apply across all projects, copy to `~/.cursor/rules/`.
 
-## Available Rules
-
-| Rule | Applies to | Description |
-|------|------------|-------------|
-| [astro-islands](./astro-islands.mdc) | `.astro` files, React components, Astro config | Keep Astro pages static by default, use React only for interactive islands, pick the lightest `client:*` directive, and keep full page navigation. |
-| [tailwind-theme-tokens](./tailwind-theme-tokens.mdc) | Components, pages, and CSS | Style with semantic theme tokens instead of hardcoded colors, merge classes with `cn()`, and treat shadcn/ui primitives as shared. |
-
-Both rules match the stack that the [new-project](../skills/engineering/new-project/SKILL.md) skill scaffolds.
+The list of available rules is in the [main README](../README.md#rules).
